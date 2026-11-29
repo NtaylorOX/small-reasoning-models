@@ -1,6 +1,6 @@
 # Parallel track: agent security, red teaming and safety evals
 
-Researched 2026-11-28. Runs alongside the RLVR roadmap, not instead of it: one security project at a
+Researched 2026-11-28 (courses updated 2026-11-29). Runs alongside the RLVR roadmap, not instead of it: one security project at a
 time, interleaved with the main projects. The hands-on code lives in a separate sandbox repo
 (proposed name `agent-security-lab`, see [the last section](#the-sandbox-repo)); this file is the plan
 and reading list.
@@ -55,6 +55,8 @@ models and systems you own, in an isolated sandbox. The rules are written to kee
 
 ## Courses and hands-on practice
 
+### Free, hands-on (start here)
+
 In suggested order:
 
 | # | Resource | Cost | Covers | Use it for |
@@ -69,8 +71,53 @@ In suggested order:
 **Reference frameworks:** OWASP Top 10 for LLM Applications (2025) and its agentic-AI threat list,
 MITRE ATLAS, NIST AI 600-1. Skim once; useful for threat models and job interviews.
 
-**Paid options (unverified prices):** Learn Prompting's AI Red Teaming masterclass (Maven), Udacity's
-AI Security Engineer nanodegree. Not needed for this plan; the free material above is deeper.
+### More AI security courses (structured, mostly paid)
+
+Researched 2026-11-29 from each course's own page. Prices are as shown on that page that day; "not
+shown" means the page gave no amount.
+
+| Course | Cost | Time, format | Level | Covers | Verdict |
+|---|---|---|---|---|---|
+| [DeepLearning.AI: Red Teaming LLM Applications](https://www.deeplearning.ai/courses/red-teaming-llm-applications) (Giskard) | free (platform beta) | ~1h40, 7 videos | beginner | manual and LLM-driven red teaming of an app, Giskard scanner | a one-evening warm-up before item 1 above |
+| [HTB Academy AI Red Teamer path](https://academy.hackthebox.com/path/preview/ai-red-teamer) (with Google, SAIF-aligned) | Academy subscription, price not shown | 12 modules, self-paced labs | "hard" | prompt injection, output attacks, data poisoning, evasion (3 modules), privacy, MCP/app attacks, defence | **best paid hands-on value**; ML-side modules (evasion, poisoning, privacy) cover what the LLM-only courses skip |
+| [Learn Prompting AIRTP+](https://learnprompting.org/courses/ai-security-masterclass) | $299 exam only, $1,199 with course | ~25h on-demand + 24h practical exam | intermediate | OWASP LLM Top 10, prompt hacking, PyRIT, indirect injection | the most recognised AI red-teaming credential; take the exam only, after S2 |
+| [Udacity AI Security Engineer](https://www.udacity.com/course/ai-security-engineer-nanodegree--nd909) (nd909) | not shown (subscription) | 71h, 4 projects | intermediate | threat modelling (Bedrock RAG), adversarial ML, agentic AI security, NIST AI RMF / EU AI Act | broad and project-based but shallower than doing S1-S4; skip unless already subscribed |
+| [Linux Foundation LFWS320](https://training.linuxfoundation.org/blog/new-1-day-live-workshop-offensive-ai-exploits-and-security-lfws320/) | not shown | 1-day live workshop | practitioner | 10 agent/RAG exploit scenarios (tool-call abuse, memory poisoning, SSRF via webhooks) | good scenario ideas for the S4 canary suite; the course itself is optional |
+| [SANS SEC545](https://www.sans.org/cyber-security-courses/genai-llm-application-security/) GenAI and LLM App Security (GIAC GAIPS) | $8,260 OnDemand | 5 days / 30h | advanced | RAG and vector-DB poisoning, MCP and agents, SageMaker MLOps, model serialisation attacks | the most relevant SANS course for an ML engineer; **only if an employer pays** |
+| [SANS SEC411](https://www.sans.org/cyber-security-courses/ai-security-principles-practices) / [SEC537](https://www.sans.org/cyber-security-courses/ai-offensive-security) | $2,999 / $8,780 | 24h / 6 days | intermediate | GenAI defence basics / AI for offence plus attacking AI | skip: SEC411 is covered by the free material; SEC537 is aimed at pentesters |
+
+**Skipped:** EC-Council's Certified Offensive AI Security Professional (page would not load, so nothing
+could be checked) and the many Udemy AI red-teaming courses (unvetted, no stronger than the free set).
+
+### Cloud security certifications
+
+Useful because ML roles increasingly own the cloud side of model serving and agent deployment, and
+because interviewers read a cloud security cert as "can be trusted with production IAM". Pick **one**
+provider cert, matching the cloud of the jobs you apply for.
+
+| Cert | Cost | Exam | Experience asked | AI content | Verdict |
+|---|---|---|---|---|---|
+| [AWS Certified Security – Specialty](https://aws.amazon.com/certification/certified-security-specialty/) (SCS-C03) | $300 | 170 min, 65 questions | 3-5 years securing cloud (the landing page says more) | C03 adds generative AI and ML security ([AWS blog](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification)); no separate AI domain | **default pick**: most-asked-for cloud, AI coverage now in the blueprint. Domains: IAM 20%, data protection 18%, infra 18%, detection 16%, IR 14%, governance 14% |
+| [Google Professional Cloud Security Engineer](https://cloud.google.com/learn/certification/cloud-security-engineer) | $200 | 2h, 50-60 questions | 3+ years, 1+ on GCP | "securing AI workloads" named in the role, no AI objectives | pick if targeting DeepMind/Google or TPU-heavy work |
+| Microsoft SC-500, Cloud and AI Security Engineer Associate | ~$165 US (per a reseller, unverified) | 120 min | Azure and Entra admin experience | an "Implement security for AI" section: Foundry guardrails, Defender for AI, Entra Agent ID | replaces **AZ-500, retired 31 Aug 2026** ([Microsoft](https://learn.microsoft.com/en-us/credentials/retired-certification-exams)); SC-500 dates and price from a [reseller article](https://trainingcamp.com/articles/az-500-retires-august-31-2026-sc-500-replaces-it-2/) (unverified). Pick only for Azure-heavy employers |
+| [CSA CCSK](https://exams.cloudsecurityalliance.org/en/about) (Security Guidance v5) | $445, 2 attempts | online, open book (unverified) | none | v5 body of knowledge includes an AI topic | vendor-neutral alternative to a provider cert; weaker signal for hands-on roles |
+| [CSA TAISE](https://cloudsecurityalliance.org/education/taise) (with Northeastern) | $795 training + exam | 60 questions, 2h, 80% pass | none | entirely AI: lifecycle threats, governance, cloud AI security | governance-flavoured; useful for policy/assurance roles, low value for an engineering CV |
+| [CKS](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/) | $445 exam ($645 with course) | 2h hands-on CLI | must hold CKA | none, but supply chain and runtime security apply directly to model-serving clusters | only if moving toward ML infra/platform roles; needs CKA first |
+
+CSA's education page advertised 50% off its online training and exams for 24 hours on 30 Nov 2026,
+which would roughly halve CCSK and TAISE if you want either (seen on the page 2026-11-29, terms unverified).
+
+### Suggested order
+
+1. Free set above, items 1-4 (plus the DeepLearning.AI warm-up), done alongside S1-S2. Cost: $0.
+2. HTB AI Red Teamer path while doing S3-S4, for the classic adversarial-ML side. Cost: one Academy
+   subscription period.
+3. One cloud cert, after the RLVR projects 1-2 are on the CV: AWS SCS-C03 by default, Google PCSE if
+   targeting Google. Cost: $200-300 plus a few weeks of evenings.
+4. Optional credential: AIRTP+ exam ($299) once S2 is done, if job ads you target mention it.
+
+Not recommended for this plan: SANS (price), Udacity nd909 and TAISE (overlap with the free set and
+S1-S6), CKS unless the target role is infrastructure.
 
 ## Tools
 
