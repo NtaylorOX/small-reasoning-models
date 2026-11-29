@@ -89,35 +89,78 @@ shown" means the page gave no amount.
 **Skipped:** EC-Council's Certified Offensive AI Security Professional (page would not load, so nothing
 could be checked) and the many Udemy AI red-teaming courses (unvetted, no stronger than the free set).
 
-### Cloud security certifications
+### Google track (primary)
 
-Useful because ML roles increasingly own the cloud side of model serving and agent deployment, and
-because interviewers read a cloud security cert as "can be trusted with production IAM". Pick **one**
-provider cert, matching the cloud of the jobs you apply for.
+The owner's chosen focus (2026-11-29): Google Cloud first, because it matches DeepMind-style targets
+and TPU work in the scale track. Researched from Google's own pages on 2026-11-29.
 
-| Cert | Cost | Exam | Experience asked | AI content | Verdict |
+**Target cert: [Professional Cloud Security Engineer](https://cloud.google.com/learn/certification/cloud-security-engineer) (PCSE).**
+$200, 2 hours, 50-60 multiple-choice questions, online or onsite. Google recommends 3+ years in
+industry including 1+ year on Google Cloud; there are no formal prerequisites. Valid 2 years, renewed
+through Google Skills badges rather than a re-sit.
+[Exam guide](https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf)
+weights: configuring access ~25%, communications and boundary protection ~22%, data protection ~23%,
+operations ~19%, compliance ~11%. The AI parts, quoted from the guide:
+
+- 3.3 *Securing AI workloads*: security and privacy controls for AI/ML systems, security requirements
+  for IaaS- and PaaS-hosted training models, and controls for Gemini Enterprise Agent Platform.
+- 3.1 Sensitive Data Protection (PII discovery and redaction, pseudonymisation), which Google
+  positions as the data-side control for training and inference data.
+- 4.2 Configuring and monitoring Security Command Center, which now bundles Model Armor and AI
+  protection ([Securing AI](https://cloud.google.com/security/securing-ai)).
+
+Model Armor itself is not named in the exam guide, so treat the Model Armor course below as
+job-relevant rather than exam-relevant.
+
+| # | Resource | Cost | Time, format | Covers | Use it for |
 |---|---|---|---|---|---|
-| [AWS Certified Security – Specialty](https://aws.amazon.com/certification/certified-security-specialty/) (SCS-C03) | $300 | 170 min, 65 questions | 3-5 years securing cloud (the landing page says more) | C03 adds generative AI and ML security ([AWS blog](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification)); no separate AI domain | **default pick**: most-asked-for cloud, AI coverage now in the blueprint. Domains: IAM 20%, data protection 18%, infra 18%, detection 16%, IR 14%, governance 14% |
-| [Google Professional Cloud Security Engineer](https://cloud.google.com/learn/certification/cloud-security-engineer) | $200 | 2h, 50-60 questions | 3+ years, 1+ on GCP | "securing AI workloads" named in the role, no AI objectives | pick if targeting DeepMind/Google or TPU-heavy work |
-| Microsoft SC-500, Cloud and AI Security Engineer Associate | ~$165 US (per a reseller, unverified) | 120 min | Azure and Entra admin experience | an "Implement security for AI" section: Foundry guardrails, Defender for AI, Entra Agent ID | replaces **AZ-500, retired 31 Aug 2026** ([Microsoft](https://learn.microsoft.com/en-us/credentials/retired-certification-exams)); SC-500 dates and price from a [reseller article](https://trainingcamp.com/articles/az-500-retires-august-31-2026-sc-500-replaces-it-2/) (unverified). Pick only for Azure-heavy employers |
-| [CSA CCSK](https://exams.cloudsecurityalliance.org/en/about) (Security Guidance v5) | $445, 2 attempts | online, open book (unverified) | none | v5 body of knowledge includes an AI topic | vendor-neutral alternative to a provider cert; weaker signal for hands-on roles |
-| [CSA TAISE](https://cloudsecurityalliance.org/education/taise) (with Northeastern) | $795 training + exam | 60 questions, 2h, 80% pass | none | entirely AI: lifecycle threats, governance, cloud AI security | governance-flavoured; useful for policy/assurance roles, low value for an engineering CV |
-| [CKS](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/) | $445 exam ($645 with course) | 2h hands-on CLI | must hold CKA | none, but supply chain and runtime security apply directly to model-serving clusters | only if moving toward ML infra/platform roles; needs CKA first |
+| G1 | [Google Skills path: Professional Security Engineer Certification](https://www.skills.google/paths/15) (formerly Cloud Skills Boost) | Pro subscription for unlimited access; free tier gives 35 lab credits/month ([tiers](https://support.google.com/qwiklabs/answer/9139481)); price not shown on the pages read | 25 activities: courses, labs, skill badges | the official PCSE prep: IAM, VPC and boundary controls, KMS, SDP, SCC, logging | the core of the cert prep; badges also count toward renewal |
+| G2 | [Model Armor: Securing AI Deployments](https://www.skills.google/course_templates/1385) (also on [Coursera](https://www.coursera.org/learn/model-armor-securing-ai-deployments)) | Google Skills subscription or Coursera Plus | 2.5h (Skills) / ~4h, 6 modules (Coursera), challenge lab and skill badge | LLM risks, floor settings, templates, API and no-code protections, Agent Platform integration | the Google-managed guard layer; a direct baseline for S4 next to Llama Guard and Prompt Guard |
+| G3 | [Intro to AI security guided lab](https://www.cloudskillsboost.google/focuses/125066?parent=catalog) | lab credits | one lab | sanitise prompts and responses with Model Armor | a quick hands-on before G2 |
+| G4 | [SAIF](https://safety.google/cybersecurity-advancements/saif/) + [SAIF on Google Cloud](https://cloud.google.com/use-cases/secure-ai-framework) + [Securely deploying AI on Google Cloud](https://cloud.google.com/resources/content/security-securing-ai-offer) whitepaper | free | reading | Google's AI risk taxonomy and how it maps to Cloud controls | the threat-model vocabulary Google interviewers will use; map S1-S6 onto SAIF risks in the sandbox threat model |
+| G5 | [Mandiant Academy free cyber defence videos](https://cloud.google.com/learn/security/mandiant-academy-courses/free-cyber-defense-training) | free | 4 on-demand videos (4 more announced, no dates) | intel, threat hunting, detection and investigation | defender background; not AI-specific |
+| G6 | [Mandiant ThreatSpace: Defend the AI Pipeline](https://cloud.google.com/learn/security/mandiant-academy-courses/threatspace-defend-ai-pipeline) | $3,000 | 2-day live cyber range | investigating attacks on MLOps pipelines with Google SecOps, OWASP LLM Top 10 | the one fully AI-pipeline course from Google; **only if an employer pays**. All 2026 public dates listed have passed |
+| G7 | [Mandiant AI Advantage](https://cloud.google.com/learn/security/mandiant-academy-courses/artificial-intelligence-advantage) | price not shown (contact Mandiant) | 8h on-demand, 3 courses | using Gemini/NotebookLM for CTI work | skip: AI *for* defenders, not security *of* AI |
 
-CSA's education page advertised 50% off its online training and exams for 24 hours on 30 Nov 2026,
-which would roughly halve CCSK and TAISE if you want either (seen on the page 2026-11-29, terms unverified).
+**Second Google cert (later, optional):**
+[Professional Security Operations Engineer](https://cloud.google.com/learn/certification/security-operations-engineer),
+$200, 2 hours, 3+ years in security including 1+ with Google Cloud security tooling; detection
+engineering, threat hunting, incident response on Google SecOps. No AI content in its exam, so only
+worth it if moving toward SOC or detection roles. Its Google Skills path also contains the Model
+Armor course.
+
+**Subscription note.** Google's help page still lists an annual Developer Premium tier with a
+certification voucher, but a Google email quoted on the
+[developer forum](https://discuss.google.dev/t/end-of-google-cloud-developer-program-premium/324980)
+says the standalone annual Premium plan, its voucher and unlimited Google Skills ended on 31 Mar 2026.
+Assume you pay the $200 exam fee yourself (unverified which page is current).
+
+### Other cloud security certifications
+
+Kept for reference; not needed with the Google track above.
+
+| Cert | Cost | Exam | AI content | When it would matter |
+|---|---|---|---|---|
+| [AWS Certified Security – Specialty](https://aws.amazon.com/certification/certified-security-specialty/) (SCS-C03) | $300 | 170 min, 65 questions | C03 adds generative AI and ML security ([AWS blog](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification)) | AWS-heavy employers |
+| Microsoft SC-500, Cloud and AI Security Engineer Associate | ~$165 US (per a [reseller article](https://trainingcamp.com/articles/az-500-retires-august-31-2026-sc-500-replaces-it-2/), unverified) | 120 min | "Implement security for AI": Foundry guardrails, Defender for AI | Azure-heavy employers; replaces AZ-500, [retired 31 Aug 2026](https://learn.microsoft.com/en-us/credentials/retired-certification-exams) |
+| [CSA CCSK](https://exams.cloudsecurityalliance.org/en/about) (Guidance v5) | $445, 2 attempts | online | v5 includes an AI topic | vendor-neutral; weaker signal for hands-on roles |
+| [CSA TAISE](https://cloudsecurityalliance.org/education/taise) | $795 training + exam | 60 questions, 2h | entirely AI governance and lifecycle | policy and assurance roles |
+| [CKS](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/) | $445 ($645 with course) | 2h hands-on CLI, needs CKA | none, but supply chain and runtime security apply to model-serving clusters (GKE included) | ML infra/platform roles |
 
 ### Suggested order
 
-1. Free set above, items 1-4 (plus the DeepLearning.AI warm-up), done alongside S1-S2. Cost: $0.
-2. HTB AI Red Teamer path while doing S3-S4, for the classic adversarial-ML side. Cost: one Academy
-   subscription period.
-3. One cloud cert, after the RLVR projects 1-2 are on the CV: AWS SCS-C03 by default, Google PCSE if
-   targeting Google. Cost: $200-300 plus a few weeks of evenings.
-4. Optional credential: AIRTP+ exam ($299) once S2 is done, if job ads you target mention it.
+1. Free set above (items 1-4 plus the DeepLearning.AI warm-up) and SAIF reading (G4), alongside
+   S1-S2. Cost: $0.
+2. Model Armor lab and course (G3, G2), then add Model Armor as a guard baseline in S4. Use the free
+   lab credits first; pay for a Google Skills month only when you start G1.
+3. PCSE prep on the Google Skills path (G1) after RLVR projects 1-2 are on the CV, then sit the exam.
+   Cost: $200 plus one or two months of Google Skills Pro.
+4. HTB AI Red Teamer path while doing S3-S4, for the adversarial-ML side Google's material doesn't
+   cover. Built with Google and aligned to SAIF, so it fits the same story.
+5. Optional: AIRTP+ exam ($299) after S2; Security Operations Engineer only if targeting SOC roles.
 
-Not recommended for this plan: SANS (price), Udacity nd909 and TAISE (overlap with the free set and
-S1-S6), CKS unless the target role is infrastructure.
+Not recommended for this plan: SANS and Mandiant ThreatSpace (price), Udacity nd909 and TAISE
+(overlap with the free set and S1-S6), the AWS and Azure certs unless a target employer runs on them.
 
 ## Tools
 
