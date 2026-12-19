@@ -37,7 +37,9 @@ Datasets, benchmarks, frameworks and papers: **[docs/resources.md](docs/resource
 **Parallel track: agent security and safety evals.** Red teaming (PAIR/TAP/GCG), refusal-direction
 robustness, prompt injection against tool agents, and cyber evals, all on local models in an isolated
 sandbox. Plan, courses, tools and projects S1-S6: **[docs/security-track.md](docs/security-track.md)**.
-The hands-on code lives in a separate sandbox repo.
+The hands-on code lives in a separate sandbox repo. A second strand (track B) applies the same
+measurement discipline to a JAX scientific-ML model served on Vertex AI: extraction, poisoning,
+supply chain and agents wired into a cloud pipeline.
 
 ## Layout
 

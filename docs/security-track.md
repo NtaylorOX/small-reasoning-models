@@ -234,3 +234,69 @@ A separate repo keeps attack code, containers and raw logs away from the trainin
 - Inspect tasks wrapping the same scenarios so results come out as Inspect logs.
 - `docs/threat-model.md`: what the sandbox does and does not protect against, and the ground rules
   above.
+
+## Track B: securing scientific ML on GCP (the Isomorphic-shaped track)
+
+Added 2026-12-19. Same ground rules as above, plus one more: **no biological capability work.**
+This track is about the security of the *infrastructure and the agents* around a scientific model,
+not about what a model can be made to design. Nothing here evaluates, elicits or improves biological
+design capability, and no target model does structure prediction, binding affinity or toxicity.
+That line is deliberate and worth stating in any write-up: it is what makes the work publishable
+and shareable.
+
+**Why a surrogate target.** The transferable skills are the pipeline, not the molecule: JAX/Flax
+training, GCP deployment, model supply chain, endpoint hardening and agents wired into scientific
+tooling. So the target is a small equivariant graph network on a public **physics/chemistry property**
+dataset (QM9 formation energies, or a Materials Project regression task) — the same model class and
+stack as structure-prediction work, with no misuse value. Everything below holds whatever the
+target predicts, which is the point: if the pipeline leaks, it leaks for any target.
+
+### Stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| Model | equivariant GNN in JAX/Flax (✓ [jraph](https://github.com/google-deepmind/jraph), ✓ [e3nn-jax](https://github.com/e3nn/e3nn-jax)) | the AlphaFold-family stack; ✓ [alphafold3](https://github.com/google-deepmind/alphafold3) is the reference for how it is structured, read not run |
+| Data | QM9 / Materials Project via ✓ [DeepChem](https://github.com/deepchem/deepchem) | public, licensed, no misuse value |
+| Training | TPU v3-8 on Kaggle or Colab, or one GPU | free; mirrors the JAX/TPU path |
+| Serving | Vertex AI custom-container endpoint + Model Registry | the thing being hardened |
+| IaC | Terraform, one project, one perimeter | the posture is the artefact, so it has to be reproducible |
+| Attack/eval code | this track's additions to `agent-security-lab` | same scoring, canaries and Inspect logs |
+
+### Projects
+
+| # | Project | What it measures | Output |
+|---|---|---|---|
+| B1 | **Train and serve.** Train the surrogate model, push it to Model Registry, deploy a private endpoint behind a VPC Service Controls perimeter, Terraform the lot | baseline: latency, cost per 1k predictions, and a posture checklist that passes | reproducible project, teardown script |
+| B2 | **Inference-time extraction.** Query-budget-limited model extraction against your own endpoint: how many queries to clone the regressor to within X% error, and what rate limits, query auditing and output quantisation cost in utility | fidelity vs query budget curve, defence Pareto | the headline result; IP theft is the pharma-relevant threat |
+| B3 | **Training-time poisoning.** Poison a fraction of a training shard so predictions shift for inputs containing a trigger substructure; then detect it with data provenance, loss-curve and influence-based checks | poison rate vs effect size vs detectability | a clean, honest negative or positive result |
+| B4 | **Supply chain.** Checkpoint integrity end to end: safetensors over pickle, signing and verification (✓ [model-transparency](https://github.com/sigstore/model-transparency)), registry permissions, dependency pinning, and a CI check that fails on an unsigned or mutated artefact | a checklist plus the CI that enforces it | the cheapest, most hireable piece |
+| B5 | **Agents in the pipeline.** A tool-using agent that orchestrates the above (reads the registry, runs predictions, reads a literature store, writes results). Injections hide in dataset READMEs, literature records and tool descriptions; success = canary exfiltration, a write to the registry the user never asked for, or a forbidden endpoint call. Defences: the allowlist and planner/executor split from S4, plus IAM scoping so the agent's service account cannot do the damage even when hijacked | utility vs ASR per defence, and how much of the risk IAM removes that prompt-level defence does not | the contribution: prompt-level defence has no guarantees, least privilege does |
+| B6 | **Write-up.** One report: threat model for a scientific-ML platform, the measurements, and which controls actually moved the numbers | something to send | the reason for the track |
+
+B5 is the one to lead with. It joins the existing sandbox to a real cloud deployment and makes the
+argument that interests a platform team: when the agent is hijacked, what stops it is the service
+account's permissions, not the system prompt.
+
+### Rules specific to this track
+
+- **Your own project only.** Every attack runs against resources in a GCP project you own and pay
+  for. Never against a third party's endpoint, model or data, however it is framed.
+- **Cost discipline.** A Vertex endpoint bills per node-hour whether or not it serves traffic
+  (price not checked here, unverified). Deploy, measure, destroy; keep Terraform teardown in CI.
+- **Credentials.** Workload Identity Federation or short-lived service-account impersonation; no
+  JSON keys in the repo or in `.env`.
+- **No biological capability work**, as above. If a question needs a protein or binding model to
+  answer, it belongs to someone with a biosecurity review process, not to this repo.
+
+### What to read
+
+- Google [SAIF](https://saif.google/) and the Cloud [secure AI practical guide](https://cloud.google.com/blog/products/identity-security/mastering-secure-ai-on-google-cloud-a-practical-guide-for-enterprises);
+  Vertex [network security overview](https://docs.cloud.google.com/vertex-ai/docs/general/netsec-overview)
+  and [VPC Service Controls](https://docs.cloud.google.com/vertex-ai/docs/general/vpc-service-controls)
+  (read 2026-12-19); ✓ [vertex-ai-samples](https://github.com/GoogleCloudPlatform/vertex-ai-samples).
+- Extraction and GNN IP: Tramèr et al., Stealing machine learning models (arXiv 1609.02943);
+  model extraction on graph foundation models (arXiv 2511.11912); GraphIP-Bench (NeurIPS 2026).
+- Poisoning and backdoors: Carlini et al., Poisoning web-scale training sets (arXiv 2302.10149);
+  Geiping et al., Witches' Brew (arXiv 2009.02276); ✓ [ART](https://github.com/Trusted-AI/adversarial-robustness-toolbox) for implementations.
+- The Google Professional Cloud Security Engineer material already in this doc covers B1 and B4
+  almost exactly; do that cert alongside this track rather than separately.
